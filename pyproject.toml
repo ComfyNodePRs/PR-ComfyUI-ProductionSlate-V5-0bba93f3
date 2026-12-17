@@ -12,3 +12,4 @@ Repository = "https://github.com/cogfilms-3D/ComfyUI-ProductionSlate-V5"
 [tool.comfy]
 PublisherId = "cogfilms-3d"
 DisplayName = "Production Slate"
+Banner = "https://raw.githubusercontent.com/cogfilms-3D/ComfyUI-ProductionSlate-V5/main/assets/banner.png"

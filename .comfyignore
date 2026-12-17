@@ -4,3 +4,4 @@ checks/
 __pycache__/
 *.pyc
 *.zip
+assets/banner.png
