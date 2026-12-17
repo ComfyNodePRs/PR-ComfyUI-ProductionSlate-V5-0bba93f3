@@ -1,0 +1,14 @@
+[project]
+name = "production-slate"
+version = "5.0.0"
+description = "Organise ComfyUI images, video, audio and latents by production, scene, shot and take. Save reference stills and first and last frames alongside each shot."
+license = {file = "LICENSE"}
+# V5 uses the dependencies supplied by ComfyUI.
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/cogfilms-3D/ComfyUI-ProductionSlate-V5"
+
+[tool.comfy]
+PublisherId = "cogfilms-3d"
+DisplayName = "Production Slate"

@@ -1,0 +1,44 @@
+name: Publish Production Slate to Comfy Registry
+"on":
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Type the exact version in pyproject.toml to publish"
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: production-slate-registry
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check identity, version and package layout
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          python3 - <<'PYTHON'
+          import os, pathlib, tomllib
+          p = pathlib.Path
+          cfg = tomllib.loads(p("pyproject.toml").read_text())
+          publisher = cfg["tool"]["comfy"]["PublisherId"]
+          if not publisher or publisher.startswith("REPLACE_"):
+              raise SystemExit("Set your confirmed PublisherId first")
+          if cfg["project"]["version"] != os.environ["VERSION"]:
+              raise SystemExit("Version mismatch")
+          url = "https://github.com/" + os.environ["GITHUB_REPOSITORY"]
+          if cfg["project"]["urls"]["Repository"].lower() != url.lower():
+              raise SystemExit("Repository URL mismatch")
+          if not all(p(x).exists() for x in ("__init__.py", "web", "LICENSE", "examples", "README.md")):
+              raise SystemExit("Incomplete repository root")
+          PYTHON
+      - name: Publish selected version
+        uses: Comfy-Org/publish-node-action@d2366e7abb6ab16f3bb03e3520ae25c8cf749bc9
+        with:
+          skip_checkout: "true"
+          personal_access_token: ${{ secrets.REGISTRY_ACCESS_TOKEN }}

@@ -1,0 +1,6 @@
+.github/
+tests/
+checks/
+__pycache__/
+*.pyc
+*.zip
